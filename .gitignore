@@ -1,0 +1,18 @@
+# Material sin revisar: nunca se sube
+_borradores/
+PRIVADO*/
+.env
+.DS_Store
+Thumbs.db
+
+# Next.js
+node_modules/
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
+
+# demo de Golmática: se compila aparte (golmatica-demo/) y el resultado vive en public/golmatica-demo/
+golmatica-demo/node_modules/
+golmatica-demo/.next/
+golmatica-demo/out/
