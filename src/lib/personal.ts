@@ -39,6 +39,7 @@ export const GROUPS: Group[] = [
     title: "Apps",
     intro: "Productos propios que nacen de una necesidad concreta.",
     featured: [
+      { title: "¿De dónde viene la energía en Argentina?", year: "2026", text: "Una web, en español e inglés, que explica en palabras simples de dónde viene la electricidad que se usa ahora en Argentina. Con datos públicos de CAMMESA en vivo.", href: "/proyectos/de-donde/", tone: "140, 170, 255", tag: "Web en línea" },
       { title: "Golmática", year: "2026", text: "Práctica de matemática a través del fútbol, en una app web publicada: cada tema es un torneo y ganarlo da un ascenso.", href: "/casos/golmatica/", cover: "/personal/golmatica.webp", tone: "151, 201, 44", tag: "Con demo jugable" },
       { title: "Lenguazo", year: "2026", text: "Práctica de Prácticas del Lenguaje con una dinámica de juego de idiomas. Fue la base técnica de Golmática.", href: "/proyectos/lenguazo/", cover: "/otros/lenguazo/saludo.webp", tone: "255, 150, 70" },
     ],
@@ -47,5 +48,16 @@ export const GROUPS: Group[] = [
       { title: "PedidosYa", year: "2021", text: "Rediseño UX/UI, proyecto del curso de UX avanzado en Coderhouse.", href: "/proyectos/pedidosya/", cover: "/otros/pedidosya/slide-16-9-10.webp", tone: "215, 40, 60" },
     ],
     othersHref: "/otros-apps/",
+  },
+  {
+    id: "modding",
+    title: "Modding y documentación",
+    intro: "Proyectos de modding y documentación de 2021 a 2023.",
+    featured: [],
+    others: [
+      { title: "Dixon Crossbows", year: "2021–2023", text: "Mod de armas para Cyberpunk 2077.", href: "/modding/#dixon-crossbows", cover: "/otros/dixon-crossbows/slide-16-9-18.webp", tone: "250, 205, 180" },
+      { title: "Cyberpunk 2077", year: "2021–2023", text: "Wiki de diseño y UI kit.", href: "/modding/#cyberpunk-wiki", cover: "/otros/cyberpunk-wiki/image.webp", tone: "150, 205, 245" },
+    ],
+    othersHref: "/modding/",
   },
 ];

@@ -4,7 +4,7 @@
 :root {
   --ink: #0b2540;
   --ink-soft: #55708a;
-  --link: #0a6bd6;
+  --link: #4540c8;
   --text: #10263a;
   --text-soft: #3a566f;
   --bg: #edf2f8;
@@ -28,7 +28,7 @@
   --neu-down: none;
   --ink: #ededed;
   --ink-soft: #a1a1a1;
-  --link: #8cc4ff;
+  --link: #bcb6ff;
   --text: #ededed;
   --text-soft: #c4c4c4;
   --bg: #000;
@@ -52,8 +52,16 @@ body {
 }
 [data-theme="dark"] ::selection { background: #ededed; color: #000; }
 
-a { color: var(--link); text-underline-offset: 0.18em; }
-:focus-visible { outline: 3px solid #fff; box-shadow: 0 0 0 6px rgba(10, 107, 214, 0.7); border-radius: 12px; }
+a {
+  color: var(--link);
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  text-decoration-color: color-mix(in srgb, var(--link) 38%, transparent);
+  transition: text-decoration-color 0.2s, text-decoration-thickness 0.2s;
+}
+a:hover { text-decoration-color: currentColor; text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid #fff; box-shadow: 0 0 0 6px rgba(69, 64, 200, 0.55); border-radius: 12px; }
 [data-theme="dark"] :focus-visible { outline: 2px solid #ededed; outline-offset: 3px; box-shadow: none; border-radius: 8px; }
 
 /* Canvas de partículas (lo crea ParticleField): detrás de todo y sin recibir clics */
@@ -177,10 +185,10 @@ body:has(.aero) {
   box-shadow: inset 0 -0.8rem 1.6rem rgba(90, 190, 255, 0.2), 0 0.8rem 2.6rem rgba(100, 160, 210, 0.16);
   animation: bob 9s ease-in-out var(--d) infinite alternate;
 }
-.aero-hill { position: absolute; left: -10%; right: -10%; border-radius: 50% 50% 0 0 / 100% 100% 0 0; }
+.aero-hill { position: absolute; left: -10%; right: -10%; border-radius: 50% 50% 0 0 / 100% 100% 0 0; filter: blur(26px); } /* borde difuminado: sin líneas duras detrás del vidrio */
 /* en claro: una superficie de agua suave al fondo */
-.aero-hill-a { bottom: -22vh; height: 38vh; background: linear-gradient(180deg, rgba(150, 224, 255, 0.5), rgba(210, 242, 255, 0.15)); border-top: 1px solid rgba(255, 255, 255, 0.95); }
-.aero-hill-b { bottom: -30vh; height: 38vh; left: 25%; background: linear-gradient(180deg, rgba(110, 210, 250, 0.32), rgba(255, 255, 255, 0)); border-top: 1px solid rgba(255, 255, 255, 0.8); }
+.aero-hill-a { bottom: -26vh; height: 46vh; background: linear-gradient(180deg, rgba(150, 224, 255, 0.55), rgba(210, 242, 255, 0.12)); }
+.aero-hill-b { bottom: -34vh; height: 44vh; left: 25%; right: -15%; background: linear-gradient(180deg, rgba(120, 205, 250, 0.38), rgba(255, 255, 255, 0)); }
 @keyframes bob { to { transform: translateY(-1.1rem); } }
 
 /* En oscuro: sin colinas ni burbujas; un haz de luz que se abre en espectro */
@@ -249,6 +257,29 @@ body:has(.aero) {
   color: var(--ink);
   text-shadow: 0 1px 0 #fff, 0 10px 34px rgba(70, 160, 230, 0.28);
 }
+/* Nombre como cartel: mayúsculas pesadas; cada línea ocupa todo el ancho de la columna.
+   El tamaño sale del ancho del contenedor (cqw): 3.77 y 7.74 son los "em" que miden "GISELLE" y "VÁZQUEZ CHAN"
+   en Inter Tight 800 con -0.03em de espaciado. Si cambia el texto, se reajustan estos dos números. */
+.hero h1.name-title {
+  container-type: inline-size;
+  margin: 0 0 0.9rem;
+  font-family: "Inter Tight Variable", "Inter Tight", system-ui, sans-serif;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: -0.03em;
+  line-height: 0.86;
+  text-shadow: none;
+  color: var(--ink);
+}
+.name-lines { display: block; opacity: 0; }
+.name-lines.ready { opacity: 1; }
+.name-line { display: flex; width: max-content; white-space: nowrap; }
+.name-line:nth-child(1) { font-size: calc((100vw - 2.5rem) / 3.77); font-size: calc(100cqw / 3.77); margin-left: -0.03em; }
+.name-line:nth-child(2) { font-size: calc((100vw - 2.5rem) / 7.74); font-size: calc(100cqw / 7.74); margin-left: -0.02em; }
+.name-line:nth-child(n + 2) { margin-top: 0.06em; }
+.name-line .ch { display: inline-block; text-align: center; white-space: pre; }
+.name-line .ch.scr { opacity: 0.5; }
+.name-line .sp { display: inline-block; width: 0.22em; }
 .hero p { max-width: 38rem; color: var(--text-soft); font-size: 1.1rem; }
 .hero p:first-of-type { margin: 0 0 1rem; color: var(--ink-soft); font-size: 1.05rem; }
 .hero p:first-of-type { font-family: var(--mono); font-size: 0.82rem; letter-spacing: 0.01em; text-transform: uppercase; }
@@ -307,11 +338,12 @@ body:has(.aero) {
   filter: drop-shadow(0 0 4px rgba(255, 255, 255, 0.9));
 }
 [data-theme="dark"] .orb::after { display: none; }
-.tile-body { padding-top: 3.5rem; padding-right: 3.5rem; }
+.tile-body { padding-top: 2.6rem; padding-right: 3.5rem; }
 .tile h2 { margin: 0 0 0.6rem; font-size: clamp(2.2rem, 6vw, 3rem); font-weight: 600; letter-spacing: -0.02em; line-height: 1; }
 .tile ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.5rem; color: var(--text-soft); font-size: 0.98rem; }
 .tile li strong { display: block; color: var(--ink); }
 .tile-arrow {
+  flex: none; /* nunca se achica: el círculo tiene que quedar redondo */
   align-self: flex-end;
   display: grid; place-items: center;
   width: 2.75rem; height: 2.75rem; border-radius: 50%;
@@ -348,30 +380,92 @@ body:has(.aero) {
 
 @media (min-width: 720px) {
   .choose { grid-template-columns: 1fr 1fr; gap: 1.75rem; }
-  .tile { min-height: 0; aspect-ratio: 1; padding: 2rem; }
+  /* cuadrado como mínimo (el ancho de una columna), pero si el texto necesita más alto, crece; los dos quedan iguales */
+  .tile { aspect-ratio: auto; min-height: calc((min(100vw, var(--page-w)) - 2 * var(--page-pad) - 1.75rem) / 2); padding: 2rem; align-self: stretch; }
 }
 
-/* Modding y recorrido */
-.strips { max-width: 54rem; margin: 2rem auto 0; padding: 0 1.25rem 5rem; display: grid; gap: 1.25rem; }
-.strip { padding: 1.5rem clamp(1.25rem, 3vw, 2rem); }
-.strip h2 { margin: 0 0 0.5rem; font-size: 1.5rem; font-weight: 600; }
-.strip h2 a { text-decoration: none; }
-.strip h4 { margin: 0.75rem 0 0.25rem; color: var(--ink-soft); font-weight: 600; }
-.strip ul { margin: 0.25rem 0 0; padding-left: 1.1rem; }
-.strip h2 { font-weight: 500; letter-spacing: -0.03em; }
+/* Home: tipografía propia (títulos en Inter Tight, texto en Inter, la libre más cercana a SF Pro) y aire al final */
+.home { font-family: "Inter Variable", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif; }
+.home .choose { padding-bottom: 3.5rem; }
+.home { --home-gap: 1.25rem; }
+@media (min-width: 720px) { .home { --home-gap: 1.75rem; } } /* igual que el espacio entre los dos cuadrados */
+.home .hs { max-width: var(--page-w); margin: 0 auto; padding: 0 var(--page-pad) 4rem; }
+.home .hs:last-child { padding-bottom: 6rem; }
+.home .hs h2 { margin: 0 0 1.5rem; font-family: "Inter Tight Variable", "Inter Tight", system-ui, sans-serif; font-size: clamp(1.6rem, 3.6vw, 2rem); font-weight: 600; letter-spacing: -0.025em; line-height: 1.1; }
 
-/* Recorrido como línea de tiempo */
-.timeline ul { list-style: none; margin: 0.75rem 0 0; padding: 0 0 0 1.25rem; border-left: 2px solid rgba(139, 160, 188, 0.28); }
-.timeline li { position: relative; padding: 0.35rem 0; }
-.timeline li::before {
-  content: ""; position: absolute; left: -1.75rem; top: 0.85rem; width: 0.9rem; height: 0.9rem; border-radius: 50%;
-  background: radial-gradient(circle at 32% 28%, #fff 0 20%, rgb(var(--aqua)) 78%);
-  border: 1px solid #fff;
-  box-shadow: 0 3px 8px rgba(var(--aqua), 0.5), 0 0 0 3px rgba(255, 255, 255, 0.8);
+/* Proyectos destacados */
+.hf-grid { display: grid; gap: var(--home-gap); grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 720px) { .hf-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.hf-card {
+  display: flex; flex-direction: column; overflow: hidden; color: var(--ink); text-decoration: none;
+  background: radial-gradient(110% 70% at 100% 0%, rgba(var(--tone), 0.26), transparent 62%), var(--panel-bg);
+  transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1), border-color 0.3s;
 }
-.timeline li strong { color: var(--ink); font-family: var(--mono); font-weight: 500; font-variant-numeric: tabular-nums slashed-zero; letter-spacing: -0.01em; }
-[data-theme="dark"] .timeline ul { border-left: 1px solid var(--line); }
-[data-theme="dark"] .timeline li::before { width: 0.5rem; height: 0.5rem; left: -1.5rem; top: 1.05rem; background: #ededed; border: 0; box-shadow: 0 0 0 3px #000, 0 0 12px rgba(var(--aqua), 0.8); }
+.hf-card:hover { transform: translateY(-4px); border-color: rgba(var(--tone), 0.85); }
+.hf-card .pv-cover { min-height: 0; aspect-ratio: 16 / 10; }
+.hf-body { flex: 1; display: flex; flex-direction: column; gap: 0.4rem; padding: 1.1rem 1.25rem 1.3rem; }
+.hf-title { font-family: "Inter Tight Variable", "Inter Tight", system-ui, sans-serif; font-size: 1.4rem; font-weight: 600; letter-spacing: -0.025em; line-height: 1.1; }
+.hf-text { margin-bottom: 0.7rem; color: var(--text-soft); font-size: 0.95rem; line-height: 1.5; }
+/* "Ver el caso": etiqueta con el tono del proyecto, siempre al pie de la tarjeta */
+.hf-go {
+  align-self: flex-start; margin-top: auto; padding: 0.3rem 0.85rem; border-radius: 999px;
+  border: 1px solid rgba(var(--tone), 0.8); background: rgba(var(--tone), 0.2);
+  font-size: 0.9rem; font-weight: 500; color: var(--ink); transition: background 0.25s;
+}
+.hf-arrow { display: inline-block; transition: transform 0.25s; }
+.hf-card:hover .hf-go { background: rgba(var(--tone), 0.38); }
+.hf-card:hover .hf-arrow { transform: translateX(3px); }
+
+/* Cómo trabajo: cada modo lleva el color de su cuadrado (Personal lila, Enterprise aqua) y su esfera */
+.hm-grid { display: grid; gap: var(--home-gap); grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 720px) { .hm-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.hm-card {
+  position: relative; display: flex; flex-direction: column; padding: 1.75rem 2rem 2rem;
+  background: radial-gradient(120% 90% at 100% 0%, rgba(var(--tint), 0.28), transparent 62%), var(--panel-bg);
+}
+.hm-card .orb { top: 1.4rem; right: 1.6rem; width: 3rem; height: 3rem; }
+.hm-card h3 { margin: 0 0 0.9rem; padding-right: 4rem; font-family: "Inter Tight Variable", "Inter Tight", system-ui, sans-serif; font-size: 1.5rem; font-weight: 600; letter-spacing: -0.025em; line-height: 1.1; color: var(--ink); }
+.hm-card p { margin: 0 0 0.8rem; color: var(--text-soft); font-size: 1rem; line-height: 1.55; }
+.hm-card p.hm-lead { color: var(--ink); font-weight: 600; font-size: 1.05rem; }
+.hm-steps { list-style: none; margin: auto 0 0; padding: 1rem 0 0; display: flex; flex-wrap: wrap; gap: 0.5rem; counter-reset: paso; }
+.hm-steps li {
+  counter-increment: paso; display: inline-flex; align-items: center; gap: 0.5rem;
+  padding: 0.35rem 0.85rem; border-radius: 999px; font-size: 0.92rem; font-weight: 500; color: var(--ink);
+  border: 1px solid rgba(var(--tint), 0.85); background: rgba(var(--tint), 0.2);
+}
+ol.hm-steps li::before { content: counter(paso); font-family: var(--mono); font-size: 0.75rem; font-weight: 500; opacity: 0.7; }
+.hs-more {
+  display: inline-flex; align-items: center; gap: 0.5rem; margin-top: 1.75rem; padding: 0.7rem 1.3rem; border-radius: 999px;
+  color: var(--ink); font-weight: 500; text-decoration: none; background: var(--panel-bg); border: 1px solid var(--glass-edge); box-shadow: var(--neu-up-sm);
+  transition: transform 0.25s;
+}
+.hs-more:hover { transform: translateY(-2px); }
+
+/* Contacto: un panel con una fila por canal; el valor va grande y la flecha en círculo, como en los cuadrados */
+.hc-panel { overflow: hidden; }
+.hc-row { display: flex; align-items: center; justify-content: space-between; gap: 1.25rem; padding: 1.5rem 2rem; color: var(--ink); text-decoration: none; transition: background 0.25s; }
+.hc-row + .hc-row { border-top: 1px solid var(--line); }
+.hc-row:hover { background: rgba(var(--aqua), 0.14); }
+.hc-text { display: grid; gap: 0.2rem; min-width: 0; }
+.hc-label { font-family: var(--mono); font-size: 0.8rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink-soft); }
+.hc-value { font-family: "Inter Tight Variable", "Inter Tight", system-ui, sans-serif; font-size: clamp(1.4rem, 4.6vw, 2.3rem); font-weight: 600; letter-spacing: -0.025em; line-height: 1.1; overflow-wrap: anywhere; }
+.hc-go { flex: none; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 50%; border: 1px solid var(--glass-edge); transition: transform 0.25s; }
+.hc-row:hover .hc-go { transform: translate(3px, -3px); }
+[data-theme="dark"] .hc-go { background: rgba(255, 255, 255, 0.07); border-color: var(--line); }
+@media (max-width: 560px) { .hc-row { padding: 1.25rem 1.25rem; } .hm-card { padding: 1.5rem 1.35rem 1.6rem; } }
+@media (prefers-reduced-motion: reduce) { .hf-card, .hs-more, .hc-row, .hc-go, .hf-arrow { transition: none; } .hf-card:hover, .hs-more:hover, .hc-row:hover .hc-go, .hf-card:hover .hf-arrow { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .hf-card { transition: none; } .hf-card:hover { transform: none; } }
+.home .tile h2 {
+  font-family: "Inter Tight Variable", "Inter Tight", system-ui, sans-serif;
+  font-size: clamp(2rem, 5.4vw, 2.8rem);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1;
+}
+.home .tile li strong { font-size: 0.85rem; letter-spacing: 0.04em; }
+.home .tile ul { font-size: 1rem; line-height: 1.5; }
+.home .hero p { font-size: 1.1rem; line-height: 1.55; }
+.home .hero p:first-of-type { font-size: 0.82rem; line-height: 1.6; }
 
 /* =========================================================
    Páginas Personal / Enterprise: cada pieza es una tarjeta
@@ -587,7 +681,7 @@ body:has(.aero) {
    (Home, Personal, Enterprise, Sobre mí, Cómo trabajo, casos y "Otros proyectos")
    ========================================================= */
 :root { --page-w: 54rem; --page-pad: 1.25rem; }
-.hero, .choose, .strips, .hub, .prose { max-width: var(--page-w); }
+.hero, .choose, .hub, .prose { max-width: var(--page-w); }
 .hub, .prose { padding-left: var(--page-pad); padding-right: var(--page-pad); }
 .page-card { max-width: calc(var(--page-w) - 2 * var(--page-pad)); width: calc(100% - 2 * var(--page-pad)); }
 /* los textos largos mantienen una medida cómoda de lectura dentro de esa caja; imágenes y tablas ocupan todo */
@@ -752,13 +846,14 @@ body:has(.world-golmatica) {
 /* =========================================================
    Página Personal: destacados grandes (uno debajo del otro) + tira de "otros proyectos" por año
    ========================================================= */
-.pv { max-width: var(--page-w); margin: 0 auto; padding: 5.5rem var(--page-pad) 5rem; }
-.pv h1 { font-size: clamp(2.6rem, 9vw, 4.4rem); font-weight: 400; letter-spacing: -0.045em; margin: 0 0 1.5rem; color: var(--ink); }
-.pv-group { margin: 0 0 3.5rem; }
-.pv-head { display: flex; align-items: baseline; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.1rem; }
-.pv-head h2 { margin: 0; font-size: 1.9rem; font-weight: 500; letter-spacing: -0.04em; color: var(--ink); }
-.pv-head p { margin: 0; color: var(--text-soft); max-width: 34rem; }
-.pv-featured { display: grid; gap: 1.25rem; }
+.pv { --pv-gap: 1.75rem; max-width: var(--page-w); margin: 0 auto; padding: 5.5rem var(--page-pad) 6rem; font-family: "Inter Variable", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif; }
+.pv h1 { margin: 0 0 3rem; font-family: "Inter Tight Variable", "Inter Tight", system-ui, sans-serif; font-size: clamp(3rem, 10vw, 5.2rem); font-weight: 600; letter-spacing: -0.035em; line-height: 1; color: var(--ink); text-shadow: none; }
+.pv-group { margin: 0 0 4.5rem; }
+.pv-group:last-child { margin-bottom: 0; }
+.pv-head { display: block; margin-bottom: 1.5rem; }
+.pv-head h2 { margin: 0 0 0.4rem; font-family: "Inter Tight Variable", "Inter Tight", system-ui, sans-serif; font-size: clamp(1.6rem, 3.6vw, 2rem); font-weight: 600; letter-spacing: -0.025em; line-height: 1.1; color: var(--ink); }
+.pv-head p { margin: 0; color: var(--text-soft); max-width: 36rem; font-size: 1.05rem; line-height: 1.55; text-wrap: pretty; }
+.pv-featured { display: grid; gap: var(--pv-gap); }
 .pv-feature {
   position: relative; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; overflow: hidden; color: var(--ink); text-decoration: none;
   background: radial-gradient(110% 80% at 100% 0%, rgba(var(--tone), 0.3), transparent 62%), var(--panel-bg);
@@ -774,39 +869,47 @@ body:has(.world-golmatica) {
 .pv-cover img[src*="/personal/golmatica"] { object-position: top; }
 .pv-cover img[src*="/lenguazo/"] { object-fit: contain; padding: 1rem; }
 .pv-orb { position: absolute; inset: 0; background: radial-gradient(circle at 50% 50%, rgba(var(--tone), 0.95) 0 14%, rgba(var(--tone), 0.3) 48%, transparent 72%); }
-.pv-body { display: flex; flex-direction: column; justify-content: center; gap: 0.6rem; padding: clamp(1.2rem, 3vw, 2rem); }
+.pv-body { display: flex; flex-direction: column; justify-content: center; gap: 0.6rem; padding: clamp(1.4rem, 3vw, 2.25rem); }
 .pv-meta { display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap; }
-.pv-year { font-family: var(--mono); font-size: 0.78rem; letter-spacing: 0.02em; color: var(--ink-soft); }
-.pv-tag { font-size: 0.72rem; padding: 0.15rem 0.55rem; border-radius: 999px; border: 1px solid rgba(var(--tone), 0.8); background: rgba(var(--tone), 0.18); color: var(--ink); }
-.pv-title { font-size: clamp(1.6rem, 4vw, 2.2rem); font-weight: 500; letter-spacing: -0.04em; line-height: 1.1; }
-.pv-text { color: var(--text-soft); font-size: 0.98rem; }
-.pv-go { margin-top: 0.4rem; font-weight: 500; color: var(--link); }
-
-.pv-others { margin-top: 1.6rem; }
-.pv-others-head { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 0.7rem; }
-.pv-others-head h3 { margin: 0; font-size: 0.82rem; font-family: var(--mono); font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink-soft); }
-.pv-others-head a { font-size: 0.9rem; }
-.pv-others ul { list-style: none; margin: 0; padding: 0 0 0.5rem; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(13rem, 1fr); gap: 0.9rem; overflow-x: auto; scroll-snap-type: x proximity; }
-.pv-others li { scroll-snap-align: start; }
-.pv-mini {
-  display: flex; flex-direction: column; gap: 0.25rem; height: 100%; padding: 0.7rem 0.7rem 0.9rem; color: var(--ink); text-decoration: none;
-  background: radial-gradient(120% 70% at 100% 0%, rgba(var(--tone), 0.24), transparent 65%), var(--panel-bg);
-  transition: transform 0.25s, border-color 0.25s;
+.pv-year { font-family: var(--mono); font-size: 0.8rem; letter-spacing: 0.02em; color: var(--ink-soft); }
+.pv-tag { font-size: 0.75rem; padding: 0.15rem 0.6rem; border-radius: 999px; border: 1px solid rgba(var(--tone), 0.8); background: rgba(var(--tone), 0.18); color: var(--ink); }
+.pv-title { font-family: "Inter Tight Variable", "Inter Tight", system-ui, sans-serif; font-size: clamp(1.7rem, 4vw, 2.3rem); font-weight: 600; letter-spacing: -0.03em; line-height: 1.05; }
+.pv-text { color: var(--text-soft); font-size: 1rem; line-height: 1.55; text-wrap: pretty; }
+/* "Ver el caso": etiqueta con el tono del proyecto (la misma de la Home) */
+.pv-go {
+  align-self: flex-start; margin-top: 0.5rem; padding: 0.3rem 0.85rem; border-radius: 999px;
+  border: 1px solid rgba(var(--tone), 0.8); background: rgba(var(--tone), 0.2);
+  font-size: 0.9rem; font-weight: 500; color: var(--ink); transition: background 0.25s;
 }
-.pv-mini:hover { transform: translateY(-3px); border-color: rgba(var(--tone), 0.85); }
-.pv-cover-sm { min-height: 0; aspect-ratio: 16 / 10; border-radius: 14px; margin-bottom: 0.35rem; }
-.pv-mini strong { font-weight: 500; font-size: 1.1rem; letter-spacing: -0.02em; }
-.pv-mini .pv-text { font-size: 0.86rem; }
-@media (min-width: 900px) { .pv-others ul { grid-auto-flow: row; grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); overflow: visible; } }
-@media (prefers-reduced-motion: reduce) { .pv-feature, .pv-mini { transition: none; } .pv-feature:hover, .pv-mini:hover { transform: none; } }
+.pv-arrow { display: inline-block; transition: transform 0.25s; }
+.pv-feature:hover .pv-go { background: rgba(var(--tone), 0.38); }
+.pv-feature:hover .pv-arrow { transform: translateX(3px); }
 
-/* título "XR" en 3D: el texto real queda para lectores de pantalla; el canvas lo reemplaza a la vista */
-.xr-mark { position: relative; display: inline-block; }
-.xr-canvas { display: none; width: 11rem; height: 5.4rem; margin: -1.5rem 0.4rem -1.5rem -0.8rem; pointer-events: none; }
-.xr-ready .xr-canvas { display: block; }
-.xr-ready .xr-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; }
-.xr-mark:not(.xr-ready) .xr-canvas { position: absolute; left: 0; top: 0; display: block; opacity: 0; }
-@media (max-width: 560px) { .xr-canvas { width: 10rem; height: 4.8rem; margin-left: -0.8rem; } }
+/* Otros proyectos: un solo panel de vidrio que ocupa todo el ancho, con los proyectos adentro (sin tarjetas dentro de la tarjeta) */
+.pv-others { margin-top: var(--pv-gap); padding: 1.5rem clamp(1.25rem, 3vw, 2rem) 1.75rem; }
+.pv-others-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1.25rem; }
+.pv-others-head h3 { margin: 0; font-family: "Inter Tight Variable", "Inter Tight", system-ui, sans-serif; font-size: 1.3rem; font-weight: 600; letter-spacing: -0.02em; color: var(--ink); }
+.pv-all {
+  display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.4rem 1rem; border-radius: 999px; font-size: 0.92rem; font-weight: 500;
+  color: var(--ink); text-decoration: none; border: 1px solid var(--glass-edge); background: var(--panel-bg); box-shadow: var(--neu-up-sm); transition: transform 0.25s;
+}
+.pv-all:hover { transform: translateY(-2px); }
+.pv-others ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
+@media (min-width: 720px) { .pv-others ul { grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 1.75rem; } }
+.pv-mini { display: flex; flex-direction: column; gap: 0.3rem; height: 100%; margin: -0.5rem; padding: 0.5rem; border-radius: 18px; color: var(--ink); text-decoration: none; transition: background 0.25s; }
+.pv-mini:hover { background: rgba(var(--tone), 0.16); }
+.pv-cover-sm { min-height: 0; aspect-ratio: 16 / 9; border-radius: 14px; margin-bottom: 0.45rem; }
+.pv-mini strong { font-family: "Inter Tight Variable", "Inter Tight", system-ui, sans-serif; font-weight: 600; font-size: 1.2rem; letter-spacing: -0.02em; line-height: 1.15; }
+.pv-mini .pv-text { font-size: 0.92rem; }
+@media (prefers-reduced-motion: reduce) { .pv-feature, .pv-mini, .pv-all, .pv-go, .pv-arrow { transition: none; } .pv-feature:hover, .pv-all:hover, .pv-feature:hover .pv-arrow { transform: none; } }
+
+/* Enlace principal de un proyecto (un párrafo que es solo un enlace en negrita): botón de vidrio */
+.proj-hero .prose p > strong:only-child > a {
+  display: inline-flex; align-items: center; padding: 0.65rem 1.3rem; border-radius: 999px; color: var(--ink); font-weight: 500; text-decoration: none;
+  background: var(--panel-bg); border: 1px solid var(--glass-edge); box-shadow: var(--neu-up-sm); transition: transform 0.25s;
+}
+.proj-hero .prose p > strong:only-child > a:hover { transform: translateY(-2px); }
+@media (prefers-reduced-motion: reduce) { .proj-hero .prose p > strong:only-child > a { transition: none; } .proj-hero .prose p > strong:only-child > a:hover { transform: none; } }
 
 /* video de YouTube embebido (reproductor, no link) */
 .video-embed { position: relative; aspect-ratio: 16 / 9; margin: 1.5rem 0; border-radius: 18px; overflow: hidden; background: #000; box-shadow: var(--panel-shadow); }

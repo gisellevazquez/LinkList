@@ -22,10 +22,14 @@ const PEDIDOSYA_TONES = ["215, 40, 60", "235, 130, 135", "170, 50, 75", "240, 16
 // Lenguazo: naranja del gato (#FF8A3D) con el violeta y el amarillo de la app (#7C4DFF, #FFC531).
 const LENGUAZO_TONES = ["255, 150, 70", "170, 140, 250", "255, 205, 90", "255, 175, 120"];
 
+// ¿De dónde viene la energía?: los colores de las fuentes de su web (térmica, hidráulica, nuclear, renovables), en pastel.
+const DONDE_TONES = ["255, 170, 130", "140, 170, 255", "195, 160, 255", "130, 220, 175"];
+
 export const PROJECTS: Project[] = [
   { slug: "nutapp", group: "apps", title: "NutApp", year: "2020", summary: "Planificar comidas con poco tiempo. Proyecto del curso de UX/UI en Coderhouse.", cover: "/otros/nutapp/presentacion-6.webp", file: "nutapp.md", single: true, tones: NUTAPP_TONES },
   { slug: "pedidosya", group: "apps", title: "PedidosYa", year: "2021", summary: "Rediseño UX/UI para el curso de UX avanzado de Coderhouse.", cover: "/otros/pedidosya/slide-16-9-10.webp", file: "pedidosya.md", clouds: true, single: true, tones: PEDIDOSYA_TONES },
   { slug: "lenguazo", group: "apps", title: "Lenguazo", year: "2026", summary: "App para practicar Prácticas del Lenguaje jugando. Base técnica de Golmática.", cover: "/otros/lenguazo/saludo.webp", file: "lenguazo.md", featured: true, tones: LENGUAZO_TONES },
+  { slug: "de-donde", group: "apps", title: "¿De dónde viene la energía en Argentina?", year: "2026", summary: "Una web, en español e inglés, que explica en palabras simples de dónde viene la electricidad que se usa ahora en Argentina.", file: "de-donde.md", featured: true, tones: DONDE_TONES },
 ];
 
 // Tonos pastel (RGB) que se van alternando entre secciones al hacer scroll.

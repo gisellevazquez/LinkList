@@ -1,7 +1,8 @@
 // Prismas de cristal 3D (three.js).
-// - UNA sola fuente de luz: el cursor (en celular y sin cursor, arriba a la derecha). La luz NO se ve
-//   como un haz: solo se ve donde pega en un prisma (el destello de entrada, el rayo dentro del
-//   cristal y el arcoíris al salir). Así la escena no se llena de líneas.
+// - UNA sola fuente de luz, que se mueve sola (da una vuelta lenta alrededor de la pantalla); el mouse NO
+//   interviene. La luz NO se ve como un haz: solo se ve donde pega en un prisma (el destello de entrada,
+//   el rayo dentro del cristal y el arcoíris al salir). Así la escena no se llena de líneas.
+// - Los prismas flotan solos en todas las direcciones (derivan en x, y, z y se inclinan), sin seguir al cursor.
 // - Seis grados de libertad: cada prisma se mueve en x, y, z y gira sobre los tres ejes. La
 //   refracción se calcula en 3D en cada cuadro (Snell vectorial, índice que depende de la longitud
 //   de onda).
@@ -432,18 +433,7 @@ export async function createPrismScene(canvas: HTMLCanvasElement, opts: PrismSce
     camera.updateProjectionMatrix();
   };
 
-  // ---------------- la fuente de luz (invisible) ----------------
-  const pointer = { nx: 0, ny: 0, active: false, follow: 0 };
-  const onMove = (e: PointerEvent) => {
-    if (e.pointerType === "touch") return; // en táctil no hay cursor: la luz viene de arriba a la derecha
-    pointer.nx = (e.clientX / window.innerWidth) * 2 - 1;
-    pointer.ny = -((e.clientY / window.innerHeight) * 2 - 1);
-    pointer.active = true;
-  };
-  window.addEventListener("pointermove", onMove, { passive: true });
-  const onLeave = () => (pointer.active = false);
-  document.addEventListener("pointerleave", onLeave);
-
+  // ---------------- la fuente de luz (invisible): se mueve sola ----------------
   const S = new THREE.Vector3();
   const quat = new THREE.Quaternion();
   const quatT = new THREE.Quaternion();
@@ -461,6 +451,10 @@ export async function createPrismScene(canvas: HTMLCanvasElement, opts: PrismSce
   const TH0 = (-30 * Math.PI) / 180; // orientación respecto del haz donde sale un arcoíris completo
   const SWING = (22 * Math.PI) / 180;
   const TILT = 0.62; // inclinación máxima (radianes, unos 35°)
+  const LIGHT_SPEED = 0.06; // rad/s de la vuelta de la luz
+  const DRIFT_X = 0.16; // cuánto se alejan flotando de su lugar, en fracción del ancho visible
+  const DRIFT_Y = 0.18; // ... y del alto
+  const DRIFT_Z = 5; // ... y en profundidad (unidades del mundo)
   const C = new THREE.Vector3();
   const Dw = new THREE.Vector3();
   const Ol = new THREE.Vector3();
@@ -473,11 +467,10 @@ export async function createPrismScene(canvas: HTMLCanvasElement, opts: PrismSce
   const ray: Hit = { entry: new THREE.Vector3(), exit: null, dir: null };
 
   const update = (t: number, dt: number) => {
-    pointer.follow += ((pointer.active ? 1 : 0) - pointer.follow) * Math.min(1, dt * 3);
     const halfW = HALF_H * camera.aspect;
-    const idleX = halfW * 1.08, idleY = HALF_H * 1.08;
-    const curX = pointer.nx * halfW, curY = pointer.ny * HALF_H;
-    S.set(idleX + (curX - idleX) * pointer.follow, idleY + (curY - idleY) * pointer.follow, 2);
+    // la luz da una vuelta lenta por fuera de la pantalla (unos 100 s), con un vaivén para que no sea un círculo exacto
+    const la = t * LIGHT_SPEED + 0.8;
+    S.set(halfW * (1.12 * Math.cos(la) + 0.1 * Math.sin(la * 2.3)), HALF_H * (1.12 * Math.sin(la) + 0.1 * Math.cos(la * 1.7)), 2);
 
     for (const p of [...prisms]) {
       const { spec, body } = p;
@@ -532,9 +525,11 @@ export async function createPrismScene(canvas: HTMLCanvasElement, opts: PrismSce
       } else {
         const s = t * spec.speed + spec.phase;
         const persp = (CAM_Z - spec.z) / CAM_Z; // para que la posición en pantalla no cambie con la profundidad
-        let x = spec.x * halfW * persp + Math.sin(s * 0.61) * 0.9;
-        let y = spec.y * HALF_H * persp + Math.cos(s * 0.47) * 0.9;
-        const z = spec.z + Math.sin(s * 0.37 + 1.7) * 2.2;
+        // cada prisma deriva solo, con dos ondas lentas por eje (frecuencias distintas): recorre su zona en todas las direcciones
+        const ph = spec.phase;
+        let x = spec.x * halfW * persp + halfW * persp * DRIFT_X * (Math.sin(s * 0.61 + ph) + 0.6 * Math.sin(s * 0.27 + ph * 2.3));
+        let y = spec.y * HALF_H * persp + HALF_H * persp * DRIFT_Y * (Math.cos(s * 0.47 + ph * 1.4) + 0.6 * Math.sin(s * 0.31 + ph * 0.7));
+        const z = spec.z + DRIFT_Z * (Math.sin(s * 0.37 + 1.7 + ph) + 0.4 * Math.sin(s * 0.19 + ph * 3.1));
         if (spec.fall) {
           const period = 85;
           const u = ((t + spec.phase * 13) % period) / period;
@@ -709,9 +704,7 @@ export async function createPrismScene(canvas: HTMLCanvasElement, opts: PrismSce
     dispose() {
       cancelAnimationFrame(raf);
       document.removeEventListener("visibilitychange", start);
-      document.removeEventListener("pointerleave", onLeave);
       reduce.removeEventListener("change", start);
-      window.removeEventListener("pointermove", onMove);
       themeObs.disconnect();
       ro.disconnect();
       for (const p of [...prisms]) removePrism(p);

@@ -16,3 +16,6 @@ next-env.d.ts
 golmatica-demo/node_modules/
 golmatica-demo/.next/
 golmatica-demo/out/
+
+# Impeccable: informes y configuración locales (no se publican)
+.impeccable/
