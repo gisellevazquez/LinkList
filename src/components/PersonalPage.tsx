@@ -19,7 +19,7 @@ function Cover({ item, small }: { item: Item; small?: boolean }) {
 }
 
 // Página "Personal": por categoría (XR, Apps, Modding), proyectos destacados grandes (uno debajo del otro)
-// y un solo panel de "Otros proyectos" que ocupa todo el ancho, con todos los proyectos adentro.
+// y un solo panel de "Otros proyectos" que ocupa todo el ancho; cada tarjeta lleva a su página.
 export default function PersonalPage({ lang }: { lang: string }) {
   return (
     <div className="pv">
@@ -55,9 +55,6 @@ export default function PersonalPage({ lang }: { lang: string }) {
           <div className="pv-others glass-card" style={{ "--n": g.others.length } as CSSProperties}>
             <div className="pv-others-head">
               <h3>{g.featured.length > 0 ? "Otros proyectos" : "Proyectos"}</h3>
-              <Link href={`/${lang}${g.othersHref}`} className="pv-all">
-                Ver todos <span aria-hidden="true">→</span>
-              </Link>
             </div>
             <ul>
               {g.others.map((o) => (

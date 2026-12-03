@@ -1,3 +1,4 @@
+import ImageViewer from "@/components/ImageViewer";
 import Nav from "@/components/Nav";
 import ParticleField from "@/components/ParticleField";
 import PrismCanvas from "@/components/PrismCanvas";
@@ -29,6 +30,7 @@ export default async function LangLayout({
         <Nav items={items} />
       </header>
       <main>{children}</main>
+      <ImageViewer />
     </>
   );
 }

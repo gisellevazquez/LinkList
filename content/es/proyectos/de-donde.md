@@ -6,6 +6,8 @@
 
 [Ver el código en GitHub](https://github.com/gisellevazquez/where-argentina-energy-comes-from)
 
+![Pantalla principal de la web: de dónde sale la mayor parte de la electricidad en el momento de la captura, con una barra por fuente](/otros/de-donde/portada.webp)
+
 ## Cómo empezó
 
 ¿De dónde viene la electricidad que usamos en Argentina? ¿Cuánto se produce? ¿Dónde? ¿Qué pasa cuando aumenta el consumo?
@@ -34,6 +36,8 @@ La idea fue trabajar en distintos niveles de lectura: explicaciones sencillas pa
 
 También incorporé una versión en inglés, pensando en que estos datos pueden interesarle a personas fuera de Argentina, y una conversión a dólares basada en la cotización de referencia del BCRA.
 
+![Gráfico de dona y tabla con lo que produce la electricidad, fuente por fuente](/otros/de-donde/fuentes.webp)
+
 ## Decisiones de diseño
 
 - **Un dato que falta no es cero.** Se muestra como "sin dato". Un 0 que informa la fuente sí se muestra como 0.
@@ -41,6 +45,10 @@ También incorporé una versión en inglés, pensando en que estos datos pueden 
 - **Decir lo que los datos no pueden decir.** "Renovables" junta solar, eólica y otras porque la fuente no las separa. Los tramos entre regiones no indican hacia dónde va la energía. El mapa usa los límites provinciales reales, pero la zona de GBA es aproximada.
 
 Es un sitio sin dependencias, sin cookies y sin servidor propio: cada visitante pide los datos en vivo desde su navegador. Funciona primero para el celular, respeta la preferencia de movimiento reducido y tiene modo noche.
+
+![Mapa de Argentina por regiones eléctricas, con los tramos entre ellas](/otros/de-donde/mapa.webp)
+
+![Curva de electricidad usada a lo largo del día, comparada con días anteriores y con la previsión de CAMMESA](/otros/de-donde/demanda.webp)
 
 ## Proyecto independiente
 

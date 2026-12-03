@@ -39,3 +39,11 @@ No presentar un cambio como mejora comprobada si no se observó su efecto.
 - Páginas con mundo propio: Golmática (demo jugable), NutApp, PedidosYa, Lenguazo y PanflowXR (video de YouTube y demo publicada embebidos).
 - Personal rediseñada: destacados (PanflowXR, Urbex, Golmática, Lenguazo) y tira de otros proyectos por año.
 - Pendiente: revisar en celular, inglés, tratamiento visual de Urbex / Casa de Moneda / Modding, portadas faltantes y revisión de textos de autoría de Golmática.
+
+## Etapa de diciembre 2026: Personal, Modding y navegación
+- Páginas nuevas: Cyphire y All-RX Pharma, cada una con mundo propio. Dixon y la wiki de Cyberpunk rediseñadas.
+- Proyectos de XR y Modding con página individual; Anterior, Siguiente y Volver arriba en las páginas de proyectos.
+- Imágenes ampliables, links externos en pestaña nueva, se quitó `/es/otros-apps/`.
+- "De dónde viene la energía" con capturas y portada; portada nueva de Golmática.
+- Textos revisados página por página: wiki, Cyphire y All-RX.
+- Pendiente: lámina de SniperVision ("togheter"); lámina de All-RX (cifras del Endorph y "VISUAL IIRED"); probar en el juego la venta en tiendas de las tres drogas, la duración de Cyphire y el "-50 % de vida" del Endorph; confirmar licencias de mockups y texturas de láminas, y de la malla de Dixon; revisar en celular; casos sin Anterior/Siguiente; inglés.

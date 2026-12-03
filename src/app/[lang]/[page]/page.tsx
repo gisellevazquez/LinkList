@@ -1,7 +1,6 @@
 import { notFound } from "next/navigation";
 import AeroBackground from "@/components/AeroBackground";
 import PersonalPage from "@/components/PersonalPage";
-import ProjectGrid from "@/components/ProjectGrid";
 import { EXTRA, LANGS, PAGES, readContent, type Lang } from "@/lib/content";
 
 export const dynamicParams = false;
@@ -40,9 +39,6 @@ export default async function Page({ params }: { params: Promise<{ lang: string;
     );
   }
 
-  if (page === "otros-apps") {
-    return <ProjectGrid lang={lang} group="apps" title="Otros proyectos de Apps" intro="Del más viejo al más nuevo: el recorrido de diseño se nota." />;
-  }
   const entry = EXTRA[page];
   if (!entry) notFound();
   return <article className="prose" dangerouslySetInnerHTML={{ __html: readContent(lang, entry.file) }} />;

@@ -14,12 +14,9 @@ export const PAGES: Record<string, { file: string; label: Record<Lang, string> }
   "como-trabajo": { file: "como-trabajo.md", label: { es: "Cómo trabajo" } },
 };
 
-// Páginas de "Otros proyectos" y "Modding": base neutra, no van en el menú principal.
+// Páginas de "Otros proyectos" de Enterprise: base neutra, no van en el menú principal.
 export const EXTRA: Record<string, { file: string }> = {
-  "otros-xr": { file: "otros/xr.md" },
-  "otros-apps": { file: "otros/apps.md" },
   "otros-enterprise": { file: "otros/enterprise.md" },
-  modding: { file: "otros/modding.md" },
 };
 
 // Una página por caso: /<lang>/casos/<slug>/ -> content/<lang>/casos/<slug>.md
@@ -29,6 +26,15 @@ const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH || "";
 
 export function readMarkdown(lang: Lang, file: string): string {
   return fs.readFileSync(path.join(process.cwd(), "content", lang, file), "utf8");
+}
+
+// Toma un solo proyecto de un archivo que reúne varios: desde su <h2 id> hasta el siguiente.
+// El título pasa a ser el de la página y los "###" pasan a ser sus secciones.
+export function readSection(lang: Lang, file: string, id: string): string {
+  const parts = readMarkdown(lang, file).split(/(?=<h2 id=")/);
+  const part = parts.find((p) => p.startsWith(`<h2 id="${id}">`));
+  if (!part) throw new Error(`No existe la sección "${id}" en ${file}`);
+  return part.replace(/^<h2 id="[^"]*">(.*?)<\/h2>/, "# $1").replace(/^###? /gm, "## ");
 }
 
 export function renderMarkdown(md: string): string {
@@ -47,7 +53,9 @@ export function renderMarkdown(md: string): string {
   );
   return withDemo
     .replace(/(src|href)="\/(?!\/)/g, `$1="${BASE_PATH}/`)
-    .replace(/<img /g, '<img loading="lazy" ');
+    .replace(/<img /g, '<img loading="lazy" ')
+    // Los links externos se abren en una pestaña nueva.
+    .replace(/<a (href="https?:\/\/[^"]*")(?![^>]*target=)/g, '<a $1 target="_blank" rel="noopener noreferrer"');
 }
 
 export function readContent(lang: Lang, file: string): string {

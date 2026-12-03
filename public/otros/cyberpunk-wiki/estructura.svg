@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 700" width="1000" height="700" font-family="ui-monospace, 'Cascadia Mono', Consolas, Menlo, monospace" style="text-transform:uppercase">
+<defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#ff3b30"/></marker><marker id="b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#5fd9e0"/></marker></defs>
+<rect width="1000" height="700" fill="#0b0710"/>
+<path d="M36 40h8M40 36v8M116 40h8M120 36v8M196 40h8M200 36v8M276 40h8M280 36v8M356 40h8M360 36v8M436 40h8M440 36v8M516 40h8M520 36v8M596 40h8M600 36v8M676 40h8M680 36v8M756 40h8M760 36v8M836 40h8M840 36v8M916 40h8M920 36v8M36 120h8M40 116v8M116 120h8M120 116v8M196 120h8M200 116v8M276 120h8M280 116v8M356 120h8M360 116v8M436 120h8M440 116v8M516 120h8M520 116v8M596 120h8M600 116v8M676 120h8M680 116v8M756 120h8M760 116v8M836 120h8M840 116v8M916 120h8M920 116v8M36 200h8M40 196v8M116 200h8M120 196v8M196 200h8M200 196v8M276 200h8M280 196v8M356 200h8M360 196v8M436 200h8M440 196v8M516 200h8M520 196v8M596 200h8M600 196v8M676 200h8M680 196v8M756 200h8M760 196v8M836 200h8M840 196v8M916 200h8M920 196v8M36 280h8M40 276v8M116 280h8M120 276v8M196 280h8M200 276v8M276 280h8M280 276v8M356 280h8M360 276v8M436 280h8M440 276v8M516 280h8M520 276v8M596 280h8M600 276v8M676 280h8M680 276v8M756 280h8M760 276v8M836 280h8M840 276v8M916 280h8M920 276v8M36 360h8M40 356v8M116 360h8M120 356v8M196 360h8M200 356v8M276 360h8M280 356v8M356 360h8M360 356v8M436 360h8M440 356v8M516 360h8M520 356v8M596 360h8M600 356v8M676 360h8M680 356v8M756 360h8M760 356v8M836 360h8M840 356v8M916 360h8M920 356v8M36 440h8M40 436v8M116 440h8M120 436v8M196 440h8M200 436v8M276 440h8M280 436v8M356 440h8M360 436v8M436 440h8M440 436v8M516 440h8M520 436v8M596 440h8M600 436v8M676 440h8M680 436v8M756 440h8M760 436v8M836 440h8M840 436v8M916 440h8M920 436v8M36 520h8M40 516v8M116 520h8M120 516v8M196 520h8M200 516v8M276 520h8M280 516v8M356 520h8M360 516v8M436 520h8M440 516v8M516 520h8M520 516v8M596 520h8M600 516v8M676 520h8M680 516v8M756 520h8M760 516v8M836 520h8M840 516v8M916 520h8M920 516v8M36 600h8M40 596v8M116 600h8M120 596v8M196 600h8M200 596v8M276 600h8M280 596v8M356 600h8M360 596v8M436 600h8M440 596v8M516 600h8M520 596v8M596 600h8M600 596v8M676 600h8M680 596v8M756 600h8M760 596v8M836 600h8M840 596v8M916 600h8M920 596v8M36 680h8M40 676v8M116 680h8M120 676v8M196 680h8M200 676v8M276 680h8M280 676v8M356 680h8M360 676v8M436 680h8M440 676v8M516 680h8M520 676v8M596 680h8M600 676v8M676 680h8M680 676v8M756 680h8M760 676v8M836 680h8M840 676v8M916 680h8M920 676v8" stroke="#ff3b30" stroke-width="1" opacity="0.22"/>
+<path d="M24 24H976V656L956 676H24Z" fill="none" stroke="#ff3b30" stroke-opacity="0.5"/>
+
+<path d="M60 70H620V136L606 150H60Z" fill="#fcee0a" stroke="#fcee0a" stroke-width="1.5"/><path d="M60 70h44" stroke="#fcee0a" stroke-width="5"/>
+<text x="340" y="117" fill="#0b0710" font-size="22" text-anchor="middle" font-weight="700" letter-spacing="2">CYBERPUNK RESOURCES</text>
+<path d="M688 110H634" stroke="#5fd9e0" stroke-width="1.5" stroke-dasharray="5 5" fill="none" marker-end="url(#b)"/><text x="700" y="115" fill="#5fd9e0" font-size="16" text-anchor="start" >MAIN CATEGORY</text>
+
+<path d="M120 150V259H176" fill="none" stroke="#ff3b30" stroke-width="2" marker-end="url(#a)"/>
+<path d="M180 220H480V284L466 298H180Z" fill="#2a0d14" stroke="#ff3b30" stroke-width="1.5"/><path d="M180 220h44" stroke="#ff3b30" stroke-width="5"/>
+<text x="330" y="265" fill="#fff" font-size="16" text-anchor="middle" >(1) CYBERPUNK LEVEL DESIGN</text>
+<path d="M548 259H494" stroke="#5fd9e0" stroke-width="1.5" stroke-dasharray="5 5" fill="none" marker-end="url(#b)"/><text x="560" y="264" fill="#5fd9e0" font-size="16" text-anchor="start" >TOPIC CATEGORY</text>
+
+<path d="M215 298V369H296" fill="none" stroke="#ff3b30" stroke-width="2" marker-end="url(#a)"/>
+<path d="M300 330H600V394L586 408H300Z" fill="#1d1a06" stroke="#fcee0a" stroke-width="1.5"/><path d="M300 330h44" stroke="#fcee0a" stroke-width="5"/>
+<text x="450" y="375" fill="#fcee0a" font-size="17" text-anchor="middle" >(2) MILES TOST 2023</text>
+<path d="M668 369H614" stroke="#5fd9e0" stroke-width="1.5" stroke-dasharray="5 5" fill="none" marker-end="url(#b)"/><text x="680" y="374" fill="#5fd9e0" font-size="16" text-anchor="start" >POST</text>
+
+<path d="M335 408V460H396" fill="none" stroke="#ff3b30" stroke-width="2" marker-end="url(#a)"/>
+<path d="M400 430H680V476L666 490H400Z" fill="#07191c" stroke="#5fd9e0" stroke-width="1.5"/><path d="M400 430h44" stroke="#5fd9e0" stroke-width="5"/>
+<text x="540" y="466" fill="#5fd9e0" font-size="16" text-anchor="middle" >(3) MILES TOST SLIDES</text>
+<path d="M718 460H694" stroke="#5fd9e0" stroke-width="1.5" stroke-dasharray="5 5" fill="none" marker-end="url(#b)"/><text x="730" y="465" fill="#5fd9e0" font-size="16" text-anchor="start" >RESOURCES RELATED</text>
+<text x="730" y="485" fill="#5fd9e0" font-size="16" text-anchor="start" >TO POST (OPTIONAL)</text>
+<text x="730" y="508" fill="#fcee0a" font-size="16" text-anchor="start" >USE WISELY</text>
+
+<path d="M120 150V589H176" fill="none" stroke="#ff3b30" stroke-width="2" marker-end="url(#a)"/>
+<path d="M180 550H480V614L466 628H180Z" fill="#2a0d14" stroke="#ff3b30" stroke-width="1.5"/><path d="M180 550h44" stroke="#ff3b30" stroke-width="5"/>
+<text x="330" y="595" fill="#fff" font-size="16" text-anchor="middle" >(1) CYBERPUNK QUEST DESIGN</text>
+<path d="M548 589H494" stroke="#5fd9e0" stroke-width="1.5" stroke-dasharray="5 5" fill="none" marker-end="url(#b)"/><text x="560" y="594" fill="#5fd9e0" font-size="16" text-anchor="start" >TOPIC CATEGORY</text>
+</svg>

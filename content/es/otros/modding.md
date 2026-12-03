@@ -46,33 +46,114 @@ Un mod totalmente funcional que respeta el lore de Cyberpunk y ofrece una opció
 
 ![Dixon Crossbows, imagen 12](/otros/dixon-crossbows/slide-16-9-30.webp)
 
+### Para nerds
+
+<details>
+<summary>Ver el detalle técnico</summary>
+
+**Stack**
+
+- **WolvenKit:** proyecto, empaquetado y recursos del juego.
+- **TweakXL:** registros en YAML (`r6/tweaks`).
+- **ArchiveXL:** alta de la factory y de los textos (`.archive.xl`).
+- **Blender:** mallas y animaciones en glTF.
+
+**Armas**
+
+| | Dixon Smart | Dixon Sovereign |
+|---|---|---|
+| Registro base | `Items.Base_Zhuo` | `Items.Preset_Igla_Default` |
+| Proyectil | `arrow_projectile`, guiado | `sovereign_arrow`, entidad y malla propias |
+| Sonido reasignado | `w_cyb_mantis` | `wea_set_special_plasma_cutter` |
+| Malla principal | 70.911 triángulos | 24.023 triángulos |
+
+**Cadena de disparo**
+
+El arma apunta a un paquete de ataque propio, que reemplaza la bala por un proyectil:
+
+`rangedAttacks → RangedAttackPackage → RangedAttack → Attack_Projectile → projectileTemplateName`
+
+**Balance de la Smart**
+
+- Velocidad y gravedad del proyectil en 2, alcance 200.
+- Modificadores propios: +80 de DPS y +0,5 al multiplicador de daño a la cabeza.
+
+**Sovereign**
+
+- Semiautomática, calidad legendaria, recarga base de 0,9 s.
+- `itemType: Wea_ShotgunDual`, que define cómo la sostiene el personaje.
+- Receptor, cañón y cargador como ítems separados, cada uno en su slot.
+- Silenciador integrado: etiqueta `Silenced` y modificador de -10 a `WeaponNoise`.
+
+**Flechas**
+
+Parten de la lógica de los cuchillos arrojadizos (`KnifeAttacks`), pensada para lanzamientos desde la mano, adaptada para que las dispare un arma. Se clavan en el piso y se pueden recuperar. La recuperación es de rol: tener la flecha no suma ni resta munición al arma.
+
+El proyectil es un registro nuevo en el juego.
+
+**Rig, animación e interfaz**
+
+- Rig de la Smart: 25 huesos en la malla.
+- 8 clips adaptados de las animaciones del juego: recarga, recarga en vacío, primer equipamiento y retroceso.
+- Iconos de inventario y HUD empaquetados como `.inkatlas` y `.xbm`.
+
+**Iteración**
+
+Fueron meses de pruebas y mejoras entre versiones. El proyecto está finalizado.
+
+**Bug conocido**
+
+En el DLC, el proyectil parece salir también de las armas de enemigos que no disparan con esa entidad. No llegué a depurarlo.
+
+**Modelos**
+
+Adaptados. La malla original de la ballesta es de Adipriatna, en Sketchfab.
+
+</details>
+
 ### Habilidades clave
 
 Diseño de armas, modding de juegos, ingeniería inversa, diseño técnico, desarrollo en YAML, UX para juegos, mecánicas de gameplay, diseño de sistemas, integración de assets 3D y feedback de la comunidad con iteración.
 
 <h2 id="cyberpunk-wiki">Cyberpunk 2077: wiki de diseño y UI kit</h2>
 
+En este proyecto creé dos recursos: una wiki de diseño y un UI kit de Cyberpunk 2077.
+
+**[Explorar la wiki ↗](https://game-design-research.gitbook.io/cyberpunk-2077-design-wiki)**
+
+**[Abrir el UI kit en Figma ↗](https://www.figma.com/community/file/1319682612115800202/ui-kit-cp2077)**
+
 ![Cyberpunk 2077: portada de la wiki](/otros/cyberpunk-wiki/image.webp)
 
-Aunque el diseño es mi pasión principal, también disfruto de jugar y de profundizar en los aspectos técnicos del diseño. Este proyecto muestra mi pasión por el diseño de juegos, mi capacidad de investigación, mi enfoque en la comunidad y mis habilidades de documentación técnica. Lo armé inspirada en las incontables horas que pasé explorando el mundo de Cyberpunk 2077.
+Disfruto de jugar y de entender cómo está diseñado lo que juego. Armé esta wiki y un UI kit después de pasar incontables horas explorando el mundo de Cyberpunk 2077.
 
 ### Mi objetivo
 
-- **Crear un recurso completo:** una wiki enfocada en los elementos técnicos del diseño de Cyberpunk 2077, usando solo información oficial para asegurar la precisión.
-- **Aportar a la comunidad gamer:** ofrecer a otras personas que hacen mods un recurso confiable para entender las decisiones y mecánicas del diseño del juego.
+- **Reunir recursos de diseño:** una wiki sobre cómo se diseñó Cyberpunk 2077, solo con fuentes oficiales.
+- **Aportar a la comunidad:** darles a quienes hacen mods una fuente confiable para entender las decisiones de diseño.
 
 ### Mi proceso
 
 - **Investigación profunda:** reuní información de fuentes oficiales, como entrevistas a desarrolladores, notas de parche y artbooks.
-- **Creación de contenido:** escribí artículos detallados sobre distintos aspectos del diseño del juego, desde la creación del mundo hasta el diseño de niveles.
+- **Curaduría y redacción:** organicé y resumí el material, desde la creación del mundo hasta el diseño de niveles.
 
-![Cyberpunk 2077: wiki de diseño](/otros/cyberpunk-wiki/untitled.webp)
+![Estructura de la wiki: una categoría principal, categorías por tema, publicaciones y recursos relacionados](/otros/cyberpunk-wiki/estructura.svg)
 
-**[Ver la wiki](https://game-design-research.gitbook.io/cyberpunk-2077-design-wiki)**
+### Qué hay en la wiki
+
+Está escrita en inglés y reúne fuentes oficiales sobre diseño de juego, de niveles y narrativo. No cubre programación.
+
+- **Diseño de juegos en general:** preproducción, escritura de la historia y bases de diseño de misiones y niveles.
+- **Diseño de misiones:** charlas y entrevistas, como la de Paweł Sasko en GDC 2023 y el caso de la misión Sinnerman.
+- **Diseño de niveles:** la charla de Miles Tost en GDC 2023, el trabajo de Max Pears y UX aplicada a niveles.
+- **Phantom Liberty:** material de Natalia Tiurina y Max Pears, y un documental.
+- **Mundo y estilo:** los cuatro estilos de Night City (Kitsch, Entropism, Neo Militarism y Neo Kitsch).
+- **Cómo editarla:** arquitectura de la información, UI y criterios de citas y créditos.
+- **Recursos:** wikis de lore y enlaces de la comunidad de modding.
 
 ### Aporte con un UI kit
 
-Para seguir explorando el diseño de Cyberpunk 2077, creé un UI kit que replica los elementos de interfaz del juego y lo compartí con la comunidad de diseño de Figma, para que otras personas puedan sumar su estética a sus proyectos.
+Creé un UI kit que replica la interfaz del juego y lo compartí en Figma Community. Ya tiene 1,4 mil usuarios.
 
 ## Documentación en comunidad
 
